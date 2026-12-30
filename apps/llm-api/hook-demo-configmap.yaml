@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: hook-demo-config
-  namespace: llm-api
-data:
-  application: llm-api
-  deployment: hook-demo
-  purpose: "Argo CD Sync Hook learning experiment"
