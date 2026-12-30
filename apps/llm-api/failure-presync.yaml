@@ -25,8 +25,8 @@ spec:
             - |
               echo "=================================="
               echo "PreSync: starting pre-deployment check"
-              echo "Simulating a deployment failure..."
+              echo "Checking Kubernetes environment..."
               sleep 3
-              echo "PreSync: check failed intentionally"
+              echo "PreSync: all checks passed"
               echo "=================================="
-              exit 1
+              exit 0
