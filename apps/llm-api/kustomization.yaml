@@ -9,4 +9,4 @@ resources:
 
 images:
   - name: ghcr.io/hejianxin90/llm-api-demo
-    newTag: sha-6712c30180758e710e3f7ffedc15704088a88349bab15008188575f00997e227
+    newTag: sha-e7f2b2e
