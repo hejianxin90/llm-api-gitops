@@ -7,6 +7,10 @@ resources:
   - configmap.yaml
   - hpa.yaml
 
+  # Sync Wave 实验资源
+  - sync-wave-early.yaml
+  - sync-wave-middle.yaml
+  - sync-wave-late.yaml
 images:
   - name: ghcr.io/hejianxin90/llm-api-demo
     newTag: sha-e1fbd98
