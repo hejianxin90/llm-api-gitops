@@ -7,6 +7,11 @@ resources:
   - configmap.yaml
   - hpa.yaml
 
+  - hook-presync.yaml
+  - hook-sync.yaml
+  - hook-demo-configmap.yaml
+  - hook-postsync.yaml
+  
 images:
   - name: ghcr.io/hejianxin90/llm-api-demo
     newTag: sha-e1fbd98

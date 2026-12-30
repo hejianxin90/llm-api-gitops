@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: hook-postsync-smoke
+  namespace: llm-api
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: argocd-hook-demo
+        hook-phase: postsync
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: smoke
+          image: busybox:1.36
+          command:
+            - /bin/sh
+            - -c
+            - |
+              echo "=================================="
+              echo "PostSync: deployment smoke test"
+              echo "Checking hook-demo-config..."
+              sleep 3
+              echo "PostSync: smoke test completed successfully"
+              echo "=================================="
