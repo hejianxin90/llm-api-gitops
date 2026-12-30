@@ -6,7 +6,6 @@ resources:
   - service.yaml
   - configmap.yaml
   - hpa.yaml
-  - prune-demo.yaml
 
 images:
   - name: ghcr.io/hejianxin90/llm-api-demo

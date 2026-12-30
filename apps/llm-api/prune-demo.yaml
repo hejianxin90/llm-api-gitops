@@ -1,8 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: prune-demo
-  namespace: llm-api
-data:
-  purpose: "Argo CD prune learning experiment"
-  owner: "llm-api-gitops"
