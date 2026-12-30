@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: llm-api-project
+  namespace: argocd
+spec:
+  description: Project boundary for llm-api GitOps application
+
+  sourceRepos:
+    - https://github.com/hejianxin90/llm-api-gitops.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: llm-api
+
+  clusterResourceWhitelist: []
+
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: PersistentVolumeClaim
+    - group: apps
+      kind: Deployment
+    - group: apps
+      kind: StatefulSet
+    - group: autoscaling
+      kind: HorizontalPodAutoscaler
+    - group: batch
+      kind: Job
