@@ -7,6 +7,9 @@ resources:
   - configmap.yaml
   - hpa.yaml
 
+  - failure-presync.yaml
+  - failure-syncfail.yaml
+  - failure-demo-configmap.yaml
 images:
   - name: ghcr.io/hejianxin90/llm-api-demo
     newTag: sha-e1fbd98
