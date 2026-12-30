@@ -8,6 +8,5 @@ resources:
   - hpa.yaml
 
 images:
-  - name: ghcr.io/hejianxin/llm-api-demo
-    newName: ghcr.io/hejianxin90/llm-api-demo
+  - name: ghcr.io/hejianxin90/llm-api-demo
     newTag: sha-2a425a3
