@@ -5,14 +5,11 @@ metadata:
   namespace: argocd
 spec:
   generators:
-    - list:
-        elements:
-          - environment: dev
-            path: apps/applicationset-lab/dev
-            appName: lab-dev
-          - environment: test
-            path: apps/applicationset-lab/test
-            appName: lab-test
+    - git:
+        repoURL: https://github.com/hejianxin90/llm-api-gitops.git
+        revision: main
+        directories:
+          - path: apps/applicationset-lab/*
 
   template:
     metadata:
