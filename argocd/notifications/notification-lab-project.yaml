@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: notification-lab-project
+  namespace: argocd
+spec:
+  description: Isolated project for Argo CD Notifications integration tests
+
+  sourceRepos:
+    - https://github.com/hejianxin90/llm-api-gitops.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: notification-lab
+
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ConfigMap
+    - group: apps
+      kind: Deployment
+
+  clusterResourceWhitelist: []

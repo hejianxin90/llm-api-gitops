@@ -7,8 +7,6 @@ resources:
   - configmap.yaml
   - hpa.yaml
 
-  - notification-demo.yaml
-  - notification-failure-demo.yaml
 images:
   - name: ghcr.io/hejianxin90/llm-api-demo
     newTag: sha-e1fbd98

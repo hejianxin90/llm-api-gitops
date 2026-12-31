@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-failure-demo
+  namespace: notification-lab
+spec:
+  replicas: "not-a-number"
+  selector:
+    matchLabels:
+      app: notification-failure-demo
+  template:
+    metadata:
+      labels:
+        app: notification-failure-demo
+    spec:
+      containers:
+        - name: demo
+          image: nginx:1.27

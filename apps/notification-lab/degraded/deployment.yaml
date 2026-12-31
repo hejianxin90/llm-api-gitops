@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-degraded-demo
+  namespace: notification-lab
+spec:
+  replicas: 1
+  progressDeadlineSeconds: 45
+  selector:
+    matchLabels:
+      app: notification-degraded-demo
+  template:
+    metadata:
+      labels:
+        app: notification-degraded-demo
+    spec:
+      containers:
+        - name: demo
+          image: ghcr.io/hejianxin90/notification-lab-image-that-does-not-exist:v1
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
