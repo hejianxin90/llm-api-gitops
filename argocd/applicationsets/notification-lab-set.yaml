@@ -1,0 +1,37 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: notification-lab-set
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - environment: dev
+            path: apps/applicationset-lab/dev
+            appName: lab-dev
+          - environment: test
+            path: apps/applicationset-lab/test
+            appName: lab-test
+
+  template:
+    metadata:
+      name: '{{appName}}'
+      labels:
+        app.kubernetes.io/part-of: applicationset-lab
+        environment: '{{environment}}'
+    spec:
+      project: notification-lab-project
+      source:
+        repoURL: https://github.com/hejianxin90/llm-api-gitops.git
+        targetRevision: main
+        path: '{{path}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: notification-lab
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=false

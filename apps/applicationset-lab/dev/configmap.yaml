@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: applicationset-demo-dev
+  namespace: notification-lab
+  labels:
+    app.kubernetes.io/part-of: applicationset-lab
+    environment: dev
+data:
+  environment: dev
+  owner: platform-learning
