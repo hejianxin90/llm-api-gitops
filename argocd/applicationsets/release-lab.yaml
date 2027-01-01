@@ -9,16 +9,13 @@ spec:
         elements:
           - environment: dev
             namespace: release-lab-dev
-            path: apps/release-lab/overlays/dev
           - environment: test
             namespace: release-lab-test
-            path: apps/release-lab/overlays/test
           - environment: staging
             namespace: release-lab-staging
-            path: apps/release-lab/overlays/staging
           - environment: prod
             namespace: release-lab-prod
-            path: apps/release-lab/overlays/prod
+
   template:
     metadata:
       name: 'release-lab-{{environment}}'
@@ -27,16 +24,19 @@ spec:
         environment: '{{environment}}'
     spec:
       project: release-lab-project
+
       source:
         repoURL: https://github.com/hejianxin90/llm-api-gitops.git
         targetRevision: main
-        path: '{{path}}'
+        path: apps/release-lab/overlays/{{environment}}
+
       destination:
         server: https://kubernetes.default.svc
         namespace: '{{namespace}}'
+
       syncPolicy:
         automated:
-          selfHeal: true
           prune: true
+          selfHeal: true
         syncOptions:
           - CreateNamespace=true

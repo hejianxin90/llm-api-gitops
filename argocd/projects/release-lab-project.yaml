@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: release-lab-project
+  namespace: argocd
+spec:
+  description: Project for multi-environment release lab
+
+  sourceRepos:
+    - https://github.com/hejianxin90/llm-api-gitops.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: release-lab-dev
+    - server: https://kubernetes.default.svc
+      namespace: release-lab-test
+    - server: https://kubernetes.default.svc
+      namespace: release-lab-staging
+    - server: https://kubernetes.default.svc
+      namespace: release-lab-prod
+
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
